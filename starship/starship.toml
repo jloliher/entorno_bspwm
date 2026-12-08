@@ -1,6 +1,6 @@
 # Formato personalizado
 format = '''
-$username$hostname \[$directory$package\] $cmd_duration
+$username$hostname \[$directory$package\] $cmd_duration$fill$battery $time
 $character '''
 
 # Wait 10 milliseconds for starship to check files under the current directory.
@@ -44,7 +44,7 @@ style = "purple"
 disabled = false
 format = '[$time]($style) '
 time_format = '%R'
-utc_time_offset = '1'
+#utc_time_offset = '1'
 time_range = '00:00-23:59'
 
 [os]
@@ -56,16 +56,27 @@ disabled = false
 Windows = ""
 Arch = "Arch es el mejor! "
 
-#[battery]
-#format = '[$symbol$percentage]($style)'
-#disable = false
-#full_symbol = '🔋 '
-#charging_symbol = '⚡️ '
-#discharging_symbol = '💀 '
+[battery]
+format = '[$symbol$percentage]($style)'
+full_symbol = '🔋 '
+charging_symbol = '⚡️ '
+discharging_symbol = '💀 '
 
-#[battery.display]
-#threshold = 100
-#style = 'bold red'
+[[battery.display]]
+threshold = 20
+style = 'bold red'
+
+[[battery.display]]
+threshold = 50
+style = 'bold 214'
+
+[[battery.display]]
+threshold = 80
+style = 'bold 214'
+
+[[battery.display]]
+threshold = 100
+style = 'bold green'
 
 [character] 
 success_symbol = '[➜](bold green)'
